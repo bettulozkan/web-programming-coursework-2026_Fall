@@ -4,14 +4,74 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Submit a student event to Campus Hub.">
-    <title>Campus Hub - Submit an event</title>
+    <title>Campus Hub – Submit an event</title>
   </head>
   <body>
-    <!-- TODO: Add a skip link, page header, and labeled navigation. -->
+    <a href="#main-content">Skip to main content</a>
+
+    <header>
+      <p>Campus Hub</p>
+      <nav aria-label="Primary navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#communities">Communities</a></li>
+        </ul>
+      </nav>
+    </header>
+
     <main id="main-content">
       <h1>Submit a campus event</h1>
-      <!-- TODO: Build the semantic event form described in Session 2. -->
+
+      <form action="/submit-event" method="post">
+        <fieldset>
+          <legend>Event details</legend>
+
+          <p>
+            <label for="event-title">Event title</label>
+            <input id="event-title" name="title" type="text" required>
+          </p>
+
+          <p>
+            <label for="event-category">Category</label>
+            <select id="event-category" name="category">
+              <option value="workshop">Workshop</option>
+              <option value="seminar">Seminar</option>
+              <option value="meetup">Meetup</option>
+            </select>
+          </p>
+
+          <p>
+            <label for="event-date">Date and time</label>
+            <input id="event-date" name="datetime" type="datetime-local" required>
+          </p>
+
+          <p>
+            <label for="event-location">Location</label>
+            <input id="event-location" name="location" type="text" required>
+          </p>
+
+          <p>
+            <label for="event-description">Description</label>
+            <textarea id="event-description" name="description" rows="4"></textarea>
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Contact</legend>
+
+          <p>
+            <label for="organizer-email">Organizer email</label>
+            <input id="organizer-email" name="email" type="email" required>
+          </p>
+        </fieldset>
+
+        <button type="submit">Submit event</button>
+      </form>
     </main>
-    <!-- TODO: Add a project footer. -->
+
+    <footer>
+      <p>Campus Hub is a fictional student learning project.</p>
+    </footer>
   </body>
 </html>
